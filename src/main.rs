@@ -2,6 +2,7 @@ use std::env;
 use std::fs;
 
 mod day1;
+mod day2;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -20,7 +21,8 @@ fn main() {
     // solvers are functions that take input and return pair of outputs
     type Solver = fn(&str) -> [String; 2];
     let solvers: Vec<Solver>
-        = vec![day1::solve];
+        = vec![day1::solve,
+               day2::solve];
 
     // grab relevant puzzle input
     let input_path = format!("input/day{day}_{}.txt", if is_test {"example"} else {"input"});
